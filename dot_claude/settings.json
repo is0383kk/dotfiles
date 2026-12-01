@@ -2,20 +2,14 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "env": {
     "LANG": "ja_JP.UTF-8",
-    "AWS_REGION": "us-east-1",
     "CLAUDE_CODE_USE_BEDROCK": "1",
     "CLAUDE_CODE_USE_POWERSHELL_TOOL": "1",
     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
     "CLAUDE_CODE_DISABLE_FAST_MODE": "1",
-    "CLAUDE_CODE_NO_FLICKER": "1"
+    "CLAUDE_CODE_NO_FLICKER": "1",
+    "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1"
   },
-  "language": "japanese",
-  "model": "us.anthropic.claude-opus-4-7",
-  "effortLevel": "high",
-  "alwaysThinkingEnabled": true,
-  "plansDirectory": "./docs/plans",
   "permissions": {
-    "defaultMode": "acceptEdits",
     "allow": [
       "Agent",
       "Bash",
@@ -40,25 +34,21 @@
       "ToolSearch",
       "WebFetch",
       "WebSearch",
-      "Write"
+      "Write",
+      "mcp__playwright"
     ],
     "deny": [
       "Bash(sudo:*)",
-      "Read(.env.*)",
       "Read(id_rsa)",
       "Read(id_ed25519)",
-      "Read(**/*token*)",
-      "Read(**/*key*)",
       "Read(**/*password*)",
       "Read(**/*secret*)",
       "Read(**/.ssh/**)",
-      "Edit(.env*)",
       "Edit(**/secrets/**)"
-    ]
+    ],
+    "defaultMode": "auto"
   },
-  "enabledPlugins": {
-    "example-skills@anthropic-agent-skills": true
-  },
+  "model": "global.anthropic.claude-opus-5-5[1m]",
   "hooks": {
     "Stop": [
       {
@@ -66,8 +56,8 @@
         "hooks": [
           {
             "type": "command",
-            "shell": "powershell",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\.agents\\hooks\\notify-stop.ps1\""
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\.agents\\hooks\\notify-stop.ps1\"",
+            "shell": "powershell"
           }
         ]
       }
@@ -78,8 +68,8 @@
         "hooks": [
           {
             "type": "command",
-            "shell": "powershell",
-            "command": "Import-Module BurntToast; New-BurntToastNotification -Text 'ClaudeCode', 'Error occurred' -Sound Default"
+            "command": "Import-Module BurntToast; New-BurntToastNotification -Text 'ClaudeCode', 'Error occurred' -Sound Default",
+            "shell": "powershell"
           }
         ]
       }
@@ -90,8 +80,8 @@
         "hooks": [
           {
             "type": "command",
-            "shell": "powershell",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\.agents\\hooks\\notify-permission-request.ps1\""
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\.agents\\hooks\\notify-permission-request.ps1\"",
+            "shell": "powershell"
           }
         ]
       }
@@ -100,5 +90,21 @@
   "statusLine": {
     "type": "command",
     "command": "npx ccusage@latest statusline"
-  }
+  },
+  "enabledPlugins": {
+    "example-skills@anthropic-agent-skills": true,
+    "document-skills@anthropic-agent-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      }
+    }
+  },
+  "language": "japanese",
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "high",
+  "plansDirectory": "./docs/plans"
 }

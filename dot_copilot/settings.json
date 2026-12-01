@@ -1,51 +1,107 @@
 {
-  // Claude Code の effortLevel: high 相当
-  // Copilot CLI では "low" | "medium" | "high" | "xhigh" が利用可能
+  // ============================================================
+  // LLM モデル・推論設定
+  // ============================================================
+
+  // LLMモデル（最新モデルの自動適用は不可）
+  "model": "claude-sonnet-5.5",
+  // 推論強度
   "effortLevel": "high",
+  // 推論過程の表示
+  "showReasoning": true,
 
-  // 利用可能モデルは Copilot 契約・組織設定で変わるため auto 推奨
-  // 明示したい場合は /model で選択後、この値を書き換える
-  "model": "auto",
+  // ============================================================
+  // 実行モード・権限設定・スリープ防止設定
+  // ============================================================
 
-  // Claude Code の language: japanese 相当は専用キーがないため、
-  // ~/.copilot/copilot-instructions.md 側で指定する
-  "askUser": true,
+  // Autopilot モードで起動（タスク完了まで自律的に作業を継続）
+  "defaultMode": "autopilot",
+  // タスク完了後も Autopilot モードを維持
+  "stayInAutopilot": true,
+  // 権限要求を AI が評価し、安全と判断した操作を自動承認
+  "defaultPermissionMode": "assisted",
+  // エージェントが作業中の場合のみ、システムのスリープを防止
+  "keepAlive": "busy",
+  // ツール実行履歴を要約形式で表示
+  "transcriptView": "concise",
+  // Windows タスクバーにセッション状況を表示
+  "taskbarPresence": true,
+
+  // ============================================================
+  // メモリ設定
+  // ============================================================
+
+  // Copilot Memory の保存・参照を無効化
+  "memory": false,
+
+  // ============================================================
+  // 出力・表示設定
+  // ============================================================
+
+  // ストリーミング出力を有効化
   "stream": true,
+  // Markdown レンダリングを有効化
   "renderMarkdown": true,
+  // @ ファイル参照候補から .gitignore 対象ファイルを除外
   "respectGitignore": true,
 
-  // statusLine は要件どおり除外
-  // footer / statusLine は設定しない
+  // ============================================================
+  // フッター（ステータス表示）設定
+  // ============================================================
 
-  // Hooks を有効化
+  "footer": {
+    // 使用モデルの推論強度を表示
+    "showModelEffort": true,
+    // 現在の作業ディレクトリを表示
+    "showDirectory": true,
+    // 現在の Git ブランチを表示
+    "showBranch": true,
+    // コンテキストウィンドウの使用状況を表示
+    "showContextWindow": true,
+    // モデルの利用枠・クォータ情報を表示
+    "showQuota": true,
+    // コードの変更状況を表示
+    "showCodeChanges": true
+  },
+
+  // ============================================================
+  // Hooks 設定
+  // ============================================================
+
+  // すべての Hooks を有効化
   "disableAllHooks": false,
 
-  // Claude Code の hooks 通知を Copilot CLI のイベント名へ移植
-  // Stop           -> agentStop
-  // StopFailure    -> errorOccurred
-  // Notification(permission_prompt) -> notification + matcher: permission_prompt
   "hooks": {
+    // ----------------------------------------------------------
+    // エージェント停止時の通知
+    // ----------------------------------------------------------
     "agentStop": [
       {
         "type": "command",
-        "powershell": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\.agents\\hooks\\notify-stop.ps1\"",
+        "powershell": "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $n = New-Object System.Windows.Forms.NotifyIcon; try { $n.Icon = [System.Drawing.SystemIcons]::Information; $n.Visible = $true; $n.ShowBalloonTip(5000, 'GitHub Copilot', ([char]::ConvertFromUtf32(0x1FAE1) + ' Work completed'), [System.Windows.Forms.ToolTipIcon]::Info); Start-Sleep -Seconds 6 } finally { $n.Dispose() }",
         "timeoutSec": 10
       }
     ],
 
+    // ----------------------------------------------------------
+    // エラー発生時の通知
+    // ----------------------------------------------------------
     "errorOccurred": [
       {
         "type": "command",
-        "powershell": "Import-Module BurntToast; New-BurntToastNotification -Text 'GitHub Copilot CLI', 'API error occurred' -Sound Default",
+        "powershell": "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $n = New-Object System.Windows.Forms.NotifyIcon; try { $n.Icon = [System.Drawing.SystemIcons]::Error; $n.Visible = $true; $n.ShowBalloonTip(5000, 'GitHub Copilot', 'API error occurred', [System.Windows.Forms.ToolTipIcon]::Error); Start-Sleep -Seconds 6 } finally { $n.Dispose() }",
         "timeoutSec": 10
       }
     ],
 
+    // ----------------------------------------------------------
+    // 権限確認要求時の通知
+    // ----------------------------------------------------------
     "notification": [
       {
         "type": "command",
         "matcher": "permission_prompt",
-        "powershell": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\.agents\\hooks\\notify-permission-request.ps1\"",
+        "powershell": "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $n = New-Object System.Windows.Forms.NotifyIcon; try { $n.Icon = [System.Drawing.SystemIcons]::Question; $n.Visible = $true; $n.ShowBalloonTip(5000, 'GitHub Copilot', ([char]::ConvertFromUtf32(0x1F914) + [char]::ConvertFromUtf32(0x2753) + ' Confirmation Request'), [System.Windows.Forms.ToolTipIcon]::Info); Start-Sleep -Seconds 6 } finally { $n.Dispose() }",
         "timeoutSec": 10
       }
     ]
