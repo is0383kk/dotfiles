@@ -6,11 +6,6 @@
     ・YAML：https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml
     ・Even Better TOML：https://marketplace.visualstudio.com/items?itemName=tamasfe.even-better-toml
     ・Prettier - Code formatter：https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode
-    ・Python：https://marketplace.visualstudio.com/items?itemName=ms-python.python
-    ・Coverage Gutters：https://marketplace.visualstudio.com/items?itemName=ryanluker.vscode-coverage-gutters
-    ・ESLint：https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint
-    ・Tailwind CSS IntelliSense：https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss
-    ・GitHub Copilot：https://marketplace.visualstudio.com/items?itemName=GitHub.copilot
     */
 
   /*
@@ -18,7 +13,7 @@
     */
   "workbench.colorTheme": "Dark Modern", // 標準のダークテーマ
   "workbench.iconTheme": "material-icon-theme", // 【拡張機能】Material Icon Theme：https://marketplace.visualstudio.com/items?itemName=PKief.material-icon-theme
-  "material-icon-theme.folders.color": "#f0e68c", // フォルダアイコンの色
+  "material-icon-theme.folders.color": "#fffb00", // フォルダアイコンの色
 
   /*
       workbench設定
@@ -35,7 +30,8 @@
   "workbench.list.smoothScrolling": true, // サイドバーのスクロールを滑らかにする
   "workbench.view.alwaysShowHeaderActions": true, // サイドバーのヘッダーアクションを常に表示
   "workbench.tree.renderIndentGuides": "always", // ツリーのインデントガイドを常に表示
-  "workbench.secondarySideBar.defaultVisibility": "hidden", // 起動時に右側のセカンダリサイドバー（Chat欄）を非表示にする
+  "workbench.sash.size": 20, // サッシュ（分割バー）のサイズ
+  "workbench.sash.hoverDelay": 0, // サッシュ（分割バー）にマウスを乗せたときのホバー遅延
 
   /*
     各種色の設定
@@ -46,14 +42,16 @@
     "editor.lineHighlightBackground": "#525252", // 編集中の行の強調表示色
     "editor.selectionBackground": "#0004ff", // 選択範囲（ドラック操作やShift+矢印キーや全選択での選択）の色
     "editor.selectionHighlightBorder": "#fffb00", // ハイライト選択範囲の枠線
-    "editorCursor.foreground": "#dddcc3c4", // カーソルの色(エディタ)
+    "editorCursor.foreground": "#AAAAAA", // カーソルの色(エディタ)
     "editor.wordHighlightBackground": "#3838386e", // カーソルがある単語や一致する部分の強調色
     "editorBracketMatch.border": "#fffb00", // カッコや括弧ペアの強調表示枠線
     "editorWarning.background": "#817f0028", // 警告箇所の背景色
     "editorError.background": "#8e00003c", // エラー箇所の背景色
-    "terminalCursor.foreground": "#dddcc3c4" // カーソルの色(ターミナル)
-  },
+    "terminalCursor.foreground": "#AAAAAA", // カーソルの色(ターミナル)
 
+    "editor.border": "#AAAAAA", // エディタの枠線の色
+    "sash.hoverBorder": "#AAAAAA" // サッシュ（分割バー）にマウスを乗せたときの枠線の色
+  },
   /*
       エディタ関連設定
     */
@@ -67,7 +65,7 @@
   "editor.wrappingIndent": "indent", // 折り返し行のインデントが元の行のインデント+1
   "editor.wordSegmenterLocales": ["ja"], // 日本語の単語分割を有効化・Ctrl+矢印でカーソルを単語単位で移動
   "editor.wordWrap": "on", // エディタで長い行を折り返して表示
-  "editor.wordSeparators": "`~!@#$%^&*()-=+[{]}\\|;:'\",.<>/?　、。！？「」【】『』（）", // 単語の区切り文字
+  "editor.wordSeparators": "`~!@#$%^&*()-=+[{]}\\|;:'\",.<>/? 、。！？「」【】『』（）", // 単語の区切り文字
   "editor.minimap.maxColumn": 100, // ミニマップの最大幅
   "editor.minimap.showSlider": "always", // ミニマップのスクロールバーを常に表示
   "editor.minimap.size": "fit", // ミニマップのサイズ
@@ -95,7 +93,7 @@
   "editor.suggest.snippetsPreventQuickSuggestions": false, // スニペットのサジェストがクイックサジェストを妨げないようにする
   // editor.codeActionsOnSaveはグローバルでは設定せず、言語固有設定で個別に指定する
   // （グローバル設定だと全言語で実行され、言語固有のオーガナイザーと競合するため）
-  "editor.cursorStyle": "line", // カーソルのスタイルをブロックに設定
+  "editor.cursorStyle": "line", // カーソルのスタイルをラインに設定
   "editor.cursorBlinking": "blink", // カーソルの点滅アニメーション
   "editor.cursorSmoothCaretAnimation": "explicit", // カーソルのアニメーション
 
@@ -167,8 +165,16 @@
   /*
       Markdown関連設定
     */
-  "[markdown]": {
-    "files.trimTrailingWhitespace": false
+  "files.associations": {
+    "**/SKILL.md": "markdown"
+  },
+  "[markdown][skill][instructions][prompt][chatagent]": {
+    "files.trimTrailingWhitespace": false,
+    "editor.formatOnSave": false, // Prettier による整形は止めたまま
+    "editor.codeActionsOnSave": {
+      "source.fixAll.markdownlint": "explicit" // Ctrl+S で保存したときだけ自動修正
+    },
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one"
   },
   "markdown.validate.enabled": true, // リンク切れや存在しない見出しへの参照を警告
   "markdown.updateLinksOnFileMove.enabled": "prompt", // ファイル移動時にリンクを更新するか確認
@@ -177,8 +183,18 @@
   "markdown.preview.scrollEditorWithPreview": true, // プレビューのスクロールにエディタを同期
 
   /*
+    Markdownテーブルのコンパクト化
+  */
+  "md-table-buddy.compactTable.cellPadding": true, // セル内に前後1個の空白
+  "md-table-buddy.compactTable.separatorPadding": true, // 区切り線にも空白を付ける
+  "md-table-buddy.compactTable.alignSeparatorWithHeader": false, // 見出し幅に区切り線を揃えない
+  "md-table-buddy.compactTable.keepSeparatorRatios": false, // 元の区切り線の比率を維持しない
+  "md-table-buddy.formatOnSave": true, // 保存時にテーブルを整形
+
+  /*
       Python関連設定
     */
+  "flake8.args": ["--max-line-length=140"], // flake8の最大行長を140に設定
   "python.analysis.indexing": true, // Pythonのインデクシングを有効化（ファイル解析を高速化）
   "python.analysis.autoSearchPaths": true, // 自動でパスの検索を有効化
   "python.analysis.autoImportCompletions": true, // 自動インポート候補を表示
