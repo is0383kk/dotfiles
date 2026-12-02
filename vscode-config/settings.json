@@ -30,7 +30,7 @@
   "workbench.list.smoothScrolling": true, // サイドバーのスクロールを滑らかにする
   "workbench.view.alwaysShowHeaderActions": true, // サイドバーのヘッダーアクションを常に表示
   "workbench.tree.renderIndentGuides": "always", // ツリーのインデントガイドを常に表示
-  "workbench.sash.size": 20, // サッシュ（分割バー）のサイズ
+  "workbench.sash.size": 8, // サッシュ（分割バー）のサイズ
   "workbench.sash.hoverDelay": 0, // サッシュ（分割バー）にマウスを乗せたときのホバー遅延
 
   /*
