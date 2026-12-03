@@ -43,9 +43,9 @@ max_bytes = 104857600 # 履歴ファイルの最大サイズを100 MiBに制限�
 
 # Codex CLIで有効にする機能フラグ
 [features]
-hooks = true       # ライフサイクルイベントに応じたフックの実行を有効にする
-memories = false   # セッションをまたいで情報を保持するメモリー機能を無効にする
-shell_tool = true  # シェルコマンド実行用ツールを有効にする
+hooks = true      # ライフサイクルイベントに応じたフックの実行を有効にする
+memories = false  # セッションをまたいで情報を保持するメモリー機能を無効にする
+shell_tool = true # シェルコマンド実行用ツールを有効にする
 
 # メインエージェントから起動するサブエージェントの設定
 [agents]
@@ -54,7 +54,19 @@ max_concurrent_threads_per_session = 5 # 1セッション内で同時実行で�
 
 # Codex CLIのターミナルユーザーインターフェース設定
 [tui]
+screen_reader_detection_done = true # スクリーンリーダー利用確認が完了済みであることを記録する
 alternate_screen = "never" # 代替画面を使わず、Codexの表示内容をターミナルの履歴へ残す
+status_line = [
+  "model-with-reasoning",
+  "current-dir",
+  "thread-name",
+  "model",
+  "reasoning",
+  "project-name",
+  "git-branch",
+  "context-remaining",
+]
+status_line_use_colors = true
 
 # Codexの応答・作業が停止したときに発火するStopフック
 [[hooks.Stop]]
