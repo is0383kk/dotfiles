@@ -283,11 +283,6 @@
   ],
 
   /*
-    GitHub Copilot関連設定
-    */
-  "github.copilot.nextEditSuggestions.enabled": false,
-
-  /*
     特定ファイルに対するエディタ設定
     */
   "[dockercompose]": {
@@ -298,5 +293,17 @@
   },
   "[github-actions-workflow]": {
     "editor.defaultFormatter": "redhat.vscode-yaml"
-  }
+  },
+
+  /*
+    GitHub Copilot関連設定
+    */
+  "github.copilot.nextEditSuggestions.enabled": false,
+
+  /*
+    Claude Code関連設定
+    */
+  // Claude Codeで開いているファイルをコンテキスト自動参照しない
+  "claudeCode.attachOpenFile": false,
+  "claudeCode.attachSelection": false
 }
